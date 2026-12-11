@@ -1,0 +1,49 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build plugin package
+        run: |
+          zip -r "dsh-red-slogan-story-${GITHUB_REF_NAME}.zip" . \
+            -x ".git/*" -x "*.zip"
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "红色标语故事机 ${GITHUB_REF_NAME}"
+          body: |
+            一句话把红色标语变成故事链 PPT：查证史实、标注出处、一键出片。
+
+            ## 安装
+
+            1. 下载本页的 `dsh-red-slogan-story-*.zip` 并解压，得到 `red-slogan-story/` 目录
+            2. DSH → **Plugins（插件）** → **Add plugin（添加插件）** → 选择该目录
+            3. 新建会话，输入：`帮我做《打土豪，分田地》的标语故事 PPT`
+
+            也可以直接 `git clone` 本仓库后安装仓库目录（仓库根目录就是插件包）。
+
+            ## 依赖
+
+            - DSH 0.2.3-alpha.2 左右版本（`engines.dsh: ^0.2.3-alpha.2`）
+            - `python-pptx`：插件会自动探测 DSH 自带 Python；缺失时见仓库 `docs/安装与使用说明.md`
+
+            ## 内容
+
+            - 内置 5 条标语、20 余条权威史料（墙 / 纸 / 题词 / 旗）
+            - 库外标语强制 ≥3 条已核验来源，缺出处不出片
+            - 输出 16:9 PPT + `story.json` + 讲稿 `.md` 三件套
+
+            使用前请阅读仓库根目录的 **注意事项.md**。
+          files: dsh-red-slogan-story-${{ github.ref_name }}.zip
