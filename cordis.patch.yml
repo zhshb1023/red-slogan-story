@@ -1,0 +1,4 @@
+- insert:
+    - id: red-slogan-story
+      name: '@local/red-slogan-story'
+      config: {}

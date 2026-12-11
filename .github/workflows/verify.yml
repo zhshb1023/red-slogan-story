@@ -1,0 +1,46 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check host plugin syntax
+        run: node --check index.js
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install python-pptx
+        run: python -m pip install python-pptx
+
+      - name: Validate JSON resources
+        run: |
+          python - <<'PY'
+          import json, glob
+          for path in glob.glob('data/*.json') + glob.glob('locale/*.json'):
+              json.load(open(path, encoding='utf-8'))
+              print('ok', path)
+          PY
+
+      - name: Compile renderer and render an example deck
+        run: |
+          python -m py_compile scripts/render_deck.py
+          python scripts/render_deck.py examples/01_dahaobao.story.json /tmp/check.pptx
+          python - <<'PY'
+          from pptx import Presentation
+          deck = Presentation('/tmp/check.pptx')
+          print('slides:', len(deck.slides._sldIdLst))
+          assert len(deck.slides._sldIdLst) >= 8
+          PY

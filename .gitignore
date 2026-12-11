@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+desktop.ini
+红色标语故事/
+*.tmp
+*.log
+.venv/
+venv/
