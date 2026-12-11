@@ -16,13 +16,13 @@ jobs:
 
       - name: Build plugin package
         run: |
-          zip -r "dsh-red-slogan-story-${GITHUB_REF_NAME}.zip" . \
-            -x ".git/*" -x "*.zip"
+          git archive --format=zip --prefix=red-slogan-story/ \
+            -o "dsh-red-slogan-story-${GITHUB_REF_NAME}.zip" HEAD
 
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          name: "红色标语故事机 ${GITHUB_REF_NAME}"
+          name: "红色标语故事机 ${{ github.ref_name }}"
           body: |
             一句话把红色标语变成故事链 PPT：查证史实、标注出处、一键出片。
 
@@ -33,6 +33,7 @@ jobs:
             3. 新建会话，输入：`帮我做《打土豪，分田地》的标语故事 PPT`
 
             也可以直接 `git clone` 本仓库后安装仓库目录（仓库根目录就是插件包）。
+            让另一台机器上的 DSH 自己安装，可直接用仓库 `docs/一键安装提示词.md` 里的提示词。
 
             ## 依赖
 
