@@ -1,6 +1,6 @@
 {
   "name": "@local/red-slogan-story",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "description": "红色标语故事机：一句话把一句红色标语变成从诞生到传承的故事链 PPT，自动附史料出处页与演讲备注。",
@@ -45,8 +45,5 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
-  },
-  "engines": {
-    "dsh": "^0.2.3-alpha.2"
   }
 }

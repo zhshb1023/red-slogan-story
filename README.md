@@ -137,7 +137,8 @@ examples/                示例成品（内置 + 库外各一份）
 
 | 项目 | 值 |
 |---|---|
-| 版本 | v1.0.1（最新，含本轮文档与载体口径修正）；v1.0.0 为初版（tag `606a2ac`） |
+| 版本 | v1.0.2（最新，移除 DSH 版本门槛）；v1.0.1 为口径整改版；v1.0.0 为初版 |
+| 兼容性 | 不声明 `engines.dsh`，也没有 DSH peerDependencies；0.2.3-alpha.2 上实测，0.3.0-rc.1 的插件 API 已逐项核对（工具/技能/workingDirectory/JSON Schema/补丁方言均未变），0.2.x 与 0.3.x 可直接安装 |
 | 许可 | MIT |
 | 质量门 | `.github/workflows/verify.yml`：`node --check` + JSON 校验 + 渲染示例并检查页数，CI 已通过 |
 | 发布 | `.github/workflows/release.yml`：打 `v*` tag 时自动构建插件包并创建 Release |
@@ -153,5 +154,5 @@ examples/                示例成品（内置 + 库外各一份）
 ## 引用
 
 ```
-字里行间. 红色标语故事机 (v1.0.1). GitHub 仓库, 2026.
+字里行间. 红色标语故事机 (v1.0.2). GitHub 仓库, 2026.
 ```
